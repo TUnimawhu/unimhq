@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unimawhu Holdings — Enterprise Architecture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #0D0D0D;
+    --parchment: #F7F3EE;
+    --gold: #B8922A;
+    --gold-light: #D4A843;
+    --rule: #D9D0C4;
+    --muted: #7A7060;
+    --becomer: #1B2A4A;
+    --agritua: #1A3325;
+    --tualty: #2A1A0E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(184,146,42,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .holding-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .holding-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .holding-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 64px;
+  }
+
+  .gold-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 64px;
+  }
+
+  .companies-preview {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .company-preview {
+    text-align: center;
+  }
+
+  .company-preview-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .company-preview-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .becomer-accent { color: var(--becomer); }
+  .agritua-accent { color: var(--agritua); }
+  .tualty-accent { color: var(--tualty); }
+
+  /* SECTIONS */
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 100px 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .section-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* VERTICALS */
+  .verticals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    margin-bottom: 56px;
+  }
+
+  .vertical {
+    background: var(--parchment);
+    padding: 32px;
+  }
+
+  .vertical-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .vertical-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .vertical-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .vertical-items {
+    margin-top: 12px;
+    list-style: none;
+  }
+
+  .vertical-items li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 3px 0;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .vertical-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 4px;
+  }
+
+  /* FLAGSHIP */
+  .flagship {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .flagship-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .flagship-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+  }
+
+  .flagship-desc {
+    font-size: 12px;
+    color: rgba(247,243,238,0.5);
+    max-width: 320px;
+    text-align: right;
+  }
+
+  /* INTEGRATION */
+  .integration {
+    padding: 80px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .integration-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  .integration-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+
+  .integration-item {
+    text-align: center;
+  }
+
+  .integration-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .integration-role {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .integration-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  .connector-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .connector-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* VISION */
+  .vision {
+    text-align: center;
+    padding: 80px 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .vision-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+
+  .vision-attr {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* STATUS PILLS */
+  .status-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .status-pill {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  .status-pill.active {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* COMPANY ACCENT BARS */
+  .becomer-bar { border-left: 3px solid var(--becomer); padding-left: 20px; }
+  .agritua-bar { border-left: 3px solid var(--agritua); padding-left: 20px; }
+  .tualty-bar { border-left: 3px solid var(--tualty); padding-left: 20px; }
+
+  @media (max-width: 600px) {
+    .verticals { grid-template-columns: 1fr; }
+    .integration-grid { grid-template-columns: 1fr; }
+    .flagship { flex-direction: column; }
+    .flagship-desc { text-align: left; }
+    .companies-preview { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="holding-eyebrow">Enterprise Architecture — Confidential</div>
+  <div class="holding-name">Unimawhu<br>Holdings</div>
+  <div class="holding-sub">Family enterprise holding structure</div>
+  <div class="gold-rule"></div>
+  <div class="companies-preview">
+    <div class="company-preview">
+      <div class="company-preview-name becomer-accent">Becomer</div>
+      <div class="company-preview-tag">Media • Community • Investment • Policy</div>
+    </div>
+    <div class="company-preview">
+      <div class="company-preview-name agritua-accent">Agritua</div>
+      <div class="company-preview-tag">Farming • Food • Manufacturing • R&D</div>
+    </div>
+    <div class="company-preview">
+      <div class="company-preview-name tualty-accent">Tualty</div>
+      <div class="company-preview-tag">Infrastructure & Property Management</div>
+    </div>
+  </div>
+</div>
+
+<!-- BECOMER -->
+<div class="section">
+  <div class="becomer-bar">
+    <div class="section-eyebrow">Company One</div>
+    <div class="section-title becomer-accent">Becomer</div>
+    <div class="section-tagline">Igniting expression. Enabling creation.</div>
+  </div>
+
+  <div class="verticals">
+    <div class="vertical">
+      <div class="vertical-label">Vertical 01</div>
+      <div class="vertical-name">Media</div>
+      <div class="vertical-desc">Content, publishing, film, newsletter, and social presence. The engine that builds audience and translates the Identity to Income thesis into culture.</div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Vertical 02</div>
+      <div class="vertical-name">Community</div>
+      <div class="vertical-desc">Where audience becomes transformation.</div>
+      <ul class="vertical-items">
+        <li>Wellspring — human capital development platform</li>
+        <li>Becomers Tribe — community on-ramp</li>
+        <li>Income Accelerator — entry product</li>
+      </ul>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Vertical 03</div>
+      <div class="vertical-name">Investment</div>
+      <div class="vertical-desc">Capital deployment into aligned builders and ventures. Activates at profit. Extends the Identity to Income thesis into ownership and equity.</div>
+      <div class="status-row">
+        <span class="status-pill">Future vertical</span>
+      </div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Vertical 04</div>
+      <div class="vertical-name">Policy</div>
+      <div class="vertical-desc">Research, advocacy, and thought leadership at the intersection of education, youth employment, and economic displacement. Activates at scale.</div>
+      <div class="status-row">
+        <span class="status-pill">Future vertical</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flagship">
+    <div>
+      <div class="flagship-label">Flagship Asset</div>
+      <div class="flagship-name">Pathfinder Village</div>
+    </div>
+    <div class="flagship-desc">Developed and operated by Tualty. Physical home for Becomer's human development programs, residential retreats, and community infrastructure.</div>
+  </div>
+</div>
+
+<!-- AGRITUA -->
+<div class="section">
+  <div class="agritua-bar">
+    <div class="section-eyebrow">Company Two</div>
+    <div class="section-title agritua-accent">Agritua</div>
+    <div class="section-tagline">Driving innovation through local abundance.</div>
+  </div>
+
+  <div class="verticals">
+    <div class="vertical">
+      <div class="vertical-label">Vertical 01</div>
+      <div class="vertical-name">Farming</div>
+      <div class="vertical-desc">Crop production, livestock, and land management. The raw abundance that feeds the entire Agritua value chain.</div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Vertical 02</div>
+      <div class="vertical-name">Food</div>
+      <div class="vertical-desc">Consumer-facing brand layer.</div>
+      <ul class="vertical-items">
+        <li>Enrichia — functional food brand umbrella</li>
+        <li>Brand 01, Brand 02, Brand 03</li>
+      </ul>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Vertical 03</div>
+      <div class="vertical-name">Manufacturing</div>
+      <div class="vertical-desc">Processing, value addition, and white label production. Converts local agricultural abundance into finished products for Enrichia and third-party clients.</div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Vertical 04</div>
+      <div class="vertical-name">R&D</div>
+      <div class="vertical-desc">Food science, agricultural research, and innovation. The knowledge engine that keeps Agritua ahead of the value chain rather than behind it.</div>
+    </div>
+  </div>
+
+  <div class="flagship">
+    <div>
+      <div class="flagship-label">Flagship Asset</div>
+      <div class="flagship-name">Agrocon Valley</div>
+      <div style="font-size:11px; color: rgba(247,243,238,0.4); margin-top:4px;">Cross River State</div>
+    </div>
+    <div class="flagship-desc">Developed and operated by Tualty. Agro-industrial headquarters housing Agritua's farming, manufacturing, and R&D operations within one integrated ecosystem.</div>
+  </div>
+</div>
+
+<!-- TUALTY -->
+<div class="section">
+  <div class="tualty-bar">
+    <div class="section-eyebrow">Company Three</div>
+    <div class="section-title tualty-accent">Tualty</div>
+    <div class="section-tagline">Designing ecosystems. Enabling possibilities.</div>
+  </div>
+
+  <div class="verticals">
+    <div class="vertical">
+      <div class="vertical-label">Division 01</div>
+      <div class="vertical-name">Economic Zones</div>
+      <div class="vertical-desc">Agro-industrial parks, manufacturing clusters, and logistics hubs. Designed around specific economic possibilities, leased to businesses operating within them.</div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Division 02</div>
+      <div class="vertical-name">Institutional</div>
+      <div class="vertical-desc">School campuses, research facilities, and administrative buildings. Long tenure leases to institutions. Stable, enduring income streams.</div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Division 03</div>
+      <div class="vertical-name">Hospitality & Retreat</div>
+      <div class="vertical-desc">Conference centers, residential retreats, and boutique hotels. Infrastructure that serves both commercial hospitality and Becomer's program delivery.</div>
+    </div>
+    <div class="vertical">
+      <div class="vertical-label">Division 04</div>
+      <div class="vertical-name">Housing & Agricultural</div>
+      <div class="vertical-desc">Student and worker accommodation. Rural irrigation networks and market infrastructure. Community-level infrastructure as a long-term asset class.</div>
+    </div>
+  </div>
+
+  <div class="flagship" style="background: #2A1A0E;">
+    <div>
+      <div class="flagship-label">Operating Model</div>
+      <div class="flagship-name">Build. Hold. Operate.</div>
+    </div>
+    <div class="flagship-desc">Tualty never sells. Every asset developed becomes a permanent income stream — leased, managed, and compounded over time. Infrastructure as legacy.</div>
+  </div>
+</div>
+
+<!-- INTEGRATION -->
+<div class="integration">
+  <div class="integration-title">How the ecosystem connects</div>
+
+  <div class="integration-grid">
+    <div class="integration-item">
+      <div class="integration-company becomer-accent">Becomer</div>
+      <div class="integration-role">Develops human capital. Tells the story. Eventually deploys investment capital into aligned builders across the ecosystem.</div>
+    </div>
+    <div class="integration-item">
+      <div class="integration-company agritua-accent">Agritua</div>
+      <div class="integration-role">Produces and processes. Feeds Enrichia's consumer brands upstream. Occupies Agrocon Valley as its operational home.</div>
+    </div>
+    <div class="integration-item">
+      <div class="integration-company tualty-accent">Tualty</div>
+      <div class="integration-role">Builds and operates the physical ecosystems everything else stands on. Developer and long-term operator of Pathfinder Village and Agrocon Valley.</div>
+    </div>
+  </div>
+
+  <div class="integration-connector">
+    <div class="connector-line"></div>
+    <div class="connector-diamond"></div>
+    <div class="connector-line"></div>
+    <div class="connector-diamond"></div>
+    <div class="connector-line"></div>
+  </div>
+
+  <div style="text-align:center; max-width: 560px; margin: 0 auto;">
+    <div style="font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px;">The Integration Logic</div>
+    <p style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; line-height: 1.6; color: var(--ink);">Tualty builds the ground. Agritua works the land. Enrichia faces the consumer. Becomer develops the people — and eventually deploys capital across the whole.</p>
+  </div>
+</div>
+
+<!-- VISION -->
+<div class="vision">
+  <div class="gold-rule"></div>
+  <div class="vision-quote">"One family. Three companies. One ecosystem."</div>
+  <div class="vision-attr">Unimawhu Holdings — Enterprise Architecture 2026</div>
+</div>
+
+</body>
+</html>
